@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+
+\input{Shared.tex}
+
+\parindent0in
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\newcommand{\dated}{\today}
+\newcommand{\token}[1]{\langle \text{#1} \rangle}
+
+\begin{document}
+
+\textbf{Introduction to the Theory of
+Computation}\hfill\textbf{\myname}\\[0.01in]
+\textbf{Chapter 2: Context-Free Languages}\hfill\textbf{\dated}\\
+\smallskip\hrule\bigskip
+
+\begin{problem}{2.19}
+Let CFG $G$ be the following grammar.
+\begin{align*}
+S &\rightarrow \text{a}S\text{b} \ | \ \text{b}Y \ | \ Y\text{a} \\
+Y &\rightarrow \text{b}Y \ | \ \text{a}Y \ | \ \varepsilon
+\end{align*}
+Give a simple description of $L(G)$ in English. Use that description to give a CFG
+for $\overline{L(G)}$, the complement of L(G).
+\end{problem}
+
+\begin{solution}
+First we give the breakdown of rules and their generated strings:
+
+\begin{enumerate}
+\item Rules $Y \rightarrow \text{b}Y \ | \ \text{a}Y \ | \ \varepsilon$, generate strings in $\{a,b\}^*$.
+\item Rules $S \rightarrow \text{b}Y \ | \ Y\text{a}$, generate all strings in $\{a,b\}^+$ that do not start with an $a$ and end with a $b$. Specifically, these rules generate strings in $NOT_{ab} = b\{a,b\}^* \cup \{a,b\}^*a$.  
+\item Rule $S \rightarrow \text{a}S\text{b}$, generate strings in $a^k \cdot NOT_{ab} \cdot b^k$, where $k \geq 1$.
+\end{enumerate}
+
+In simple English terms, $G$ generates all non-empty strings consisting of $a$'s and $b$'s that do not start with an $a$ and end with a $b$, and have the same number of $a$'s before as the number of $b$'s at the end.
+\end{solution}
+
+\end{document}
