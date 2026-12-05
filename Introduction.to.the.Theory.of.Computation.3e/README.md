@@ -25,7 +25,7 @@
 - [ ] 1.66 - part (a) proof by construction
 - [ ] 1.68 - part (b)
 - [ ] 1.69
-- [ ] 2.19
+- [ ] 2.19 - description part done, give CFG for complement
 - [ ] 2.20
 - [ ] 2.21 - prove grammar is correct
 - [ ] 2.23
