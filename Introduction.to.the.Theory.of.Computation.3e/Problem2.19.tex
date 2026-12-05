@@ -30,12 +30,12 @@ for $\overline{L(G)}$, the complement of L(G).
 First we give the breakdown of rules and their generated strings:
 
 \begin{enumerate}
-\item Rules $Y \rightarrow \text{b}Y \ | \ \text{a}Y \ | \ \varepsilon$, generate strings in $\{a,b\}^*$.
-\item Rules $S \rightarrow \text{b}Y \ | \ Y\text{a}$, generate all strings in $\{a,b\}^+$ that do not start with an $a$ and end with a $b$. Specifically, these rules generate strings in $NOT_{ab} = b\{a,b\}^* \cup \{a,b\}^*a$.  
-\item Rule $S \rightarrow \text{a}S\text{b}$, generate strings in $a^k \cdot NOT_{ab} \cdot b^k$, where $k \geq 1$.
+\item Rules $Y \rightarrow \text{b}Y \ | \ \text{a}Y \ | \ \varepsilon$, generate strings in $\Sigma^*$.
+\item Rules $S \rightarrow \text{b}Y \ | \ Y\text{a}$, generate all strings in $\Sigma^+$ that do not start with $a$ and end with $b$. Specifically, these rules generate strings in $b\Sigma^* \ \bigcup \  \Sigma^*a$.  
+\item Rule $S \rightarrow \text{a}S\text{b}$, generate strings in $a^k \cdot b\Sigma^* \cdot b^k \ \bigcup \ a^k \cdot \Sigma^*a \cdot b^k$, where $k \geq 1$.
 \end{enumerate}
 
-In simple English terms, $G$ generates all non-empty strings consisting of $a$'s and $b$'s that do not start with an $a$ and end with a $b$, and have the same number of $a$'s before as the number of $b$'s at the end.
+In simple English terms, $G$ generates all non-empty strings consisting of $a$'s and $b$'s that do not start with $a$ and end with $b$, and have the same number of $a$'s before as the number of $b$'s at the end.
 \end{solution}
 
 \end{document}
