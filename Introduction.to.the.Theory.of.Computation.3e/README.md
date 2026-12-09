@@ -47,6 +47,7 @@
 - [ ] 2.48
 - [ ] 2.49
 - [ ] 2.50
+- [ ] 2.** - Problem 1.73 is about CFL
 - [ ] 4.15 - CFG generates all strings in 1*
 - [ ] 4.18
 - [ ] 4.19

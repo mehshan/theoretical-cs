@@ -17,17 +17,29 @@ Computation}\hfill\textbf{\myname}\\[0.01in]
 \smallskip\hrule\bigskip
 
 \begin{problem}{2.25}
-For any language $A$, let $SUFFIX(A) = \{v \ | \ uv \in A \ for \ some \ string \ u\}$. Show that the class of context-free languages is closed under the $SUFFIX$ operation.
+For any language $A$, let $SUFFIX(A) = \{v \ | \ uv \in A \text{ for some string } u\}$. Show that the class of context-free languages is closed under the $SUFFIX$ operation.
 \end{problem}
 
-Characteristics of PDA that accepts Suffix(A):
-1. start state is also an accept state
-2. direct (e,e->$)transition to every other state
-3. stack operations are in play
+\begin{proof}
+If $A$ is a context-free language, then a PDA $M$ recognizes it. Construct a PDA $M'$ to recognize $SUFFIX(A)$ as follows.
 
-Solve it by manipulating grammer of a... subsequently remove symbols
-from left in each role... avoid mixups
+\begin{enumerate}
+\item PDA $M'$ uses two copies of $M$, say $M_1$ and $M_2$. 
+\item $M_1$ pushes symbols on the stack that must be read from the input to reach some accept state from an intermediate state.
+\item $M_2$ matches the input symbols with the symbols on the stack.
+\item In $M_1$, start at each accept state in $M$, move backwards towards the start state by reversing the direction of every transition, and push any input symbol on the stack.
+\item Each state in $M_1$ has a non-deterministic transition $(\varepsilon,\varepsilon \rightarrow \varepsilon)$ to its corresponding state in $M_2$.
+\end{enumerate}
 
-Apply above strategy on some simple example grammers a^nb^n
+\begin{center}
+\includegraphics[scale=1.1]{Figures/Problem2.25a.pdf} \\
+State diagram of the PDA $M$ that recognizes $B = \{0^n1^n \ | \ n \geq 1\}$.
+\end{center}
+
+\begin{center}
+\includegraphics[scale=1.1]{Figures/Problem2.25b.pdf} \\
+State diagram of the PDA $M'$ that recognizes $SUFFIX(B)$.
+\end{center}
+\end{proof}
 
 \end{document}
