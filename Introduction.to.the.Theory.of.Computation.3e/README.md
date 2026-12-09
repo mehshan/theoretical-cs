@@ -29,7 +29,7 @@
 - [ ] 2.20
 - [ ] 2.21 - prove grammar is correct
 - [ ] 2.23
-- [ ] 2.25
+- [x] 2.25
 - [ ] 2.26 - typeset
 - [ ] 2.28 - typeset parts (a) & (c)
 - [ ] 2.29
