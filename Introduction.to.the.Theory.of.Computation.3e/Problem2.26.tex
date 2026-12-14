@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+
+\input{Shared.tex}
+
+\parindent0in
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\newcommand{\dated}{\today}
+\newcommand{\token}[1]{\langle \text{#1} \rangle}
+
+\begin{document}
+
+\textbf{Introduction to the Theory of
+Computation}\hfill\textbf{\myname}\\[0.01in]
+\textbf{Chapter 2: Context-Free Languages}\hfill\textbf{\dated}\\
+\smallskip\hrule\bigskip
+
+\begin{problem}{2.26}
+Show that if $G$ is a CFG in Chomsky normal form, then for any string $w \in L(G)$ of length $n \geq 1$, exactly $2n - 1$ steps are required for any derivation of $w$.
+\end{problem}
+
+\begin{proof}
+To show that if $G$ is a CFG in Chomsky normal form, then for any string $w \in L(G)$ of length $n \geq 1$, exactly $2n - 1$ steps are required for any derivation of $w$, we show that a parse tree for $w$ in $G$ has exactly $2n - 1$ non-leaf nodes. \\ 
+
+If $G$ is a CFG in Chomsky normal form, then its every rule is of the form
+\begin{align*}
+A &\rightarrow BC \\
+A &\rightarrow a
+\end{align*}
+where $a$ is any terminal and $A$, $B$, and $C$ are any variables—except
+that $B$ and $C$ may not be the start variable.  If $w = w_1 \cdots w_n$ is in $G$, then a derivation of $w$ in $G$ generates a sequence variables $A_1 \cdots A_n$, such that $A_i \rightarrow w_i$ is a rule in $G$. The parse tree for $w$ in $G$ is a binary tree consisting of variable and terminal nodes such that
+\begin{enumerate}
+\item Root is a variable node.
+\item Each variable node has exactly 2 child variable nodes or 1 child terminal node.
+\item All terminal nodes are leaf nodes.
+\item A variable node corresponds to a derivation, and a terminal node corresponds to a symbol.
+\end{enumerate}
+
+Next, we show that such a binary parse tree with $n$ terminal nodes has exactly $2n - 1$ variable nodes. The proof is by induction. Let $P(n)$ be the proposition that a binary parse tree with $n$ terminal nodes has exactly $2n - 1$ variable nodes. \\
+
+\textbf{Base case:} $P(1)$ is true.\\
+\textbf{Inductive step:} Assume $P(n)$ and show $P(n + 1)$ is true, where $n \geq 1$. Let $T$ be a parse tree with $n+1$ terminal nodes. Construct a new tree $T'$ with $n$ terminal nodes as follows. Pick two terminal nodes $t_1$ and $t_2$ having parent variable nodes $v_1$ and $v_2$ such that $v_1$ and $v_2$ are siblings with common ancestor variable node $v_3$. Remove $t_1$, $t_2$, $v_1$ and $v_2$, and add a new terminal node $t_3$ under $v_3$. $T'$ is a binary parse tree with $n$ terminal nodes and $2n - 1$ variable nodes. This implies that, $T$ has $2n + 1$ terminal nodes.
+
+\end{proof}
+
+\end{document}
