@@ -32,7 +32,8 @@ First we give the breakdown of rules and their generated strings:
 \begin{enumerate}
 \item Rules $Y \rightarrow \text{b}Y \ | \ \text{a}Y \ | \ \varepsilon$, generate strings in $\Sigma^*$.
 \item Rules $S \rightarrow \text{b}Y \ | \ Y\text{a}$, generate all strings in $\Sigma^+$ that do not start with $a$ and end with $b$. Specifically, these rules generate strings in $b\Sigma^* \ \bigcup \  \Sigma^*a$.  
-\item Rule $S \rightarrow \text{a}S\text{b}$, generate strings in $a^k \cdot b\Sigma^* \cdot b^k \ \bigcup \ a^k \cdot \Sigma^*a \cdot b^k$, where $k \geq 1$.
+\item Rule $S \rightarrow \text{a}S\text{b}$, generates strings in $a^k \cdot b\Sigma^* \cdot b^k \ \bigcup \ a^k \cdot \Sigma^*a \cdot b^k$, where $k \geq 1$.
+\item So overall, $G$ generates strings in $a^k \cdot b\Sigma^* \cdot b^k \ \bigcup \ a^k \cdot \Sigma^*a \cdot b^k$, where $k \geq 0$.
 \end{enumerate}
 
 In simple English terms, $G$ generates all non-empty strings consisting of $a$'s and $b$'s that do not start with $a$ and end with $b$, and have the same number of $a$'s before as the number of $b$'s at the end.

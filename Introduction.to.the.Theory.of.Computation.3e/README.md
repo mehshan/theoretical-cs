@@ -35,7 +35,7 @@
 - [ ] 2.29
 - [ ] 2.32 - typeset
 - [ ] 2.33 - typeset
-- [ ] 2.34 - typeset
+- [x] 2.34 - typeset
 - [ ] 2.35
 - [ ] 2.37
 - [ ] 2.40 - typeset
