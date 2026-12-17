@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+
+\input{Shared.tex}
+
+\parindent0in
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\newcommand{\dated}{\today}
+
+\begin{document}
+
+\textbf{Introduction to the Theory of
+Computation}\hfill\textbf{\myname}\\[0.01in]
+\textbf{Chapter 2: Context-Free Languages}\hfill\textbf{\dated}\\
+\smallskip\hrule\bigskip
+
+\begin{problem}{2.34}
+Consider the language $B = L(G)$, where $G$ is the grammar given in Exercise 2.13.
+\begin{align*}
+S &\rightarrow  TT \ | \ U \\
+T &\rightarrow  0T \ | \ T0 \ | \ \# \\
+U &\rightarrow  0U00 \ | \ \#
+\end{align*}
+The pumping lemma for context-free languages, Theorem 2.34, states the existence of a pumping length $p$ for $B$. What is the minimum value of $p$ that works in the pumping lemma? Justify your answer.
+\end{problem}
+
+\begin{proof}
+The minimum pumping $p$ for $B$ is 4. The language $B$ is union of two different languages. We analyze the minimum pumping length of both one by one. The first language with the CFG
+\begin{align*}
+S &\rightarrow  TT \\
+T &\rightarrow  0T \ | \ T0 \ | \ \#
+\end{align*}
+contains strings $\#\#$, $0\#\#$, $\#\#0$, $\#0\#$, $\#00\#$, $0\#0\#$, $\#0\#0$, $0\#\#0$ and so forth. The pumping length $p=2$ does not work for this language, because the string $\#\#$ cannot be split. Hence, its minimum pumping length is 3. \\
+
+The second language with the CFG
+\begin{align*}
+S &\rightarrow  U \\
+U &\rightarrow  0U00 \ | \ \#
+\end{align*}
+contains strings $\#$, $0\#00$, $00\#0000$, $000\#000000$ and so on. The minimum pumping length $p$ for this language is 4. The only string smaller than the length 4 is $\#$, which cannot be split. Therefore, the overall minimum pumping length $p$ for $B$ is 4.
+\end{proof}
+
+\end{document}
