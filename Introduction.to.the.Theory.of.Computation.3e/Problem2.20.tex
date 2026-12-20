@@ -19,15 +19,8 @@ Computation}\hfill\textbf{\myname}\\[0.01in]
 Let $A/B = \{w \ | \ wx \in A \ for \ some \ x \in B\}$. Show that if $A$ is context free and $B$ is regular, then $A/B$ is context free.
 \end{problem}
 
-\begin{idea}[Informal description.]
-Use DFA for B to generate its strings, which are pushed to the stack.
-  Once a string is generate...
-    Transition non-deter. to start state of A's PDA
-    Transition as usual through the PDA's states by reading the input
-\end{idea}
-
 \begin{proof}
-Solution Replace this text with the details of your proof or solution.
+Let $A$ be a context-free language and $B$ be a regular language. Let $P$ be the PDA that recognizes $A$, and $D$ be the DFA that recognizes $B$. We construct a PDA $P'$ that recognizes $A/B$ as follows. $P'$ performs exactly as $P$ on input string $w$. Additionally, at each state $q$, $P'$ non-deterministically checks if some string $s$ accepted by $D$ takes $P'$ from state $q$ to an accept state in $P$. If there is such a string $s$, only then $P'$ accepts. The existence of string $s$ can be checked by treating $D$'s transitions as inputs for $P'$ starting from $D$'s start state.
 \end{proof}
 
 \end{document}
