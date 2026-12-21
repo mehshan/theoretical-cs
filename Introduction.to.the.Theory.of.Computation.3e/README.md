@@ -26,14 +26,14 @@
 - [ ] 1.68 - part (b)
 - [ ] 1.69
 - [ ] 2.19 - description part done, give CFG for complement
-- [ ] 2.20
+- [x] 2.20
 - [ ] 2.21 - prove grammar is correct
 - [ ] 2.23
 - [x] 2.25
 - [x] 2.26
 - [ ] 2.28 - typeset parts (a) & (c)
 - [ ] 2.29
-- [ ] 2.32 - typeset
+- [x] 2.32 - typeset
 - [ ] 2.33 - typeset
 - [x] 2.34 - typeset
 - [ ] 2.35
