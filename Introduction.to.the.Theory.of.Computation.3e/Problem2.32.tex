@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+
+\input{Shared.tex}
+
+\parindent0in
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\newcommand{\dated}{\today}
+
+\begin{document}
+
+\textbf{Introduction to the Theory of
+Computation}\hfill\textbf{\myname}\\[0.01in]
+\textbf{Chapter 2: Context-Free Languages}\hfill\textbf{\dated}\\
+\smallskip\hrule\bigskip
+
+\begin{problem}{2.32}
+Let $\Sigma = \{1, 2, 3, 4\}$ and $C = \{w \in \Sigma^* \ | \ \text{ in } w, \text{ the number of 1s equals the number} \\ \text{ of 2s, and the number of 3s equals the number of 4s}\}$. Show that $C$ is not context free.
+\end{problem}
+
+\begin{proof}
+The proof is by contradiction. Assume the language $C$ is context free. Let $p$ be the pumping length given by the pumping lemma. Choose the string $s = 1^p3^p2^p4^p$. Clearly s is a member of $C$ and of length at least $p$. The pumping lemma states that s can be pumped, but we show that it cannot be pumped.
+\begin{enumerate}
+\item Both $v$ and $y$ contain only one type of symbol, $v$ does not contain both 1s and 3s or 3s and 2s or 2s and 4s, and same holds for $y$. In this case, the string $uv^2xy^2z \notin C$ as it cannot contain equal number of 1s and 2s or 3s and 4s.
+\item Either $v$ or $y$ contain more than one type of symbol. In this case, the string $uv^2xy^2z \notin C$ as it contain the symbols in wrong order.
+\end{enumerate}
+One of these cases must occur, and both cases result in a contradiction.
+\end{proof}
+
+\end{document}
