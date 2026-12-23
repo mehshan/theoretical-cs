@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+
+\input{Shared.tex}
+
+\parindent0in
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\newcommand{\dated}{\today}
+
+\begin{document}
+
+\textbf{Introduction to the Theory of
+Computation}\hfill\textbf{\myname}\\[0.01in]
+\textbf{Chapter 2: Context-Free Languages}\hfill\textbf{\dated}\\
+\smallskip\hrule\bigskip
+
+\begin{problem}{2.43}
+For strings $w$ and $t$, write $w \ \mathring{=} \ t$ if the symbols of $w$ are a permutation of the symbols of $t$. In other words, $w  \ \mathring{=} \  t$ if $t$ and $w$ have the same symbols in the same quantities, but possibly in a different order. \\
+For any string $w$, define $SCRAMBLE(w) = \{t \ | \ t  \ \mathring{=} \  w\}$. For any language $A$, let $SCRAMBLE(A) = \{t \ | \ t \in SCRAMBLE(w) \text{ for some } w \in A\}$.
+\end{problem}
+
+\begin{problem}[Part]{a}
+Show that if $\Sigma = \{0,1\}$, then the $SCRAMBLE$ of a regular language is context free.
+\end{problem}
+
+\begin{proof}
+\end{proof}
+
+\begin{problem}[Part]{b}
+What happens in part (a) if $\Sigma$ contains three or more symbols? Prove your answer.
+\end{problem}
+
+\begin{proof}
+\end{proof}
+
+\end{document}
