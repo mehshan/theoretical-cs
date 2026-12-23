@@ -25,6 +25,25 @@ Show that if $\Sigma = \{0,1\}$, then the $SCRAMBLE$ of a regular language is co
 \end{problem}
 
 \begin{proof}
+The proof is by construction. Let $A$ be a regular language recognized by an DFA $D = (Q, \Sigma, \delta, q_{0}, F)$. Construct PDA $P = (Q', \Sigma, \Gamma, \delta', q_{0}', F')$ to recognize $SCRAMBLE(A)$ as follows.
+\begin{enumerate}
+\item $Q' = Q \cup \{q_{start}, q_{accept}\}$.
+\item $\Gamma = \Sigma$.
+\item $q_0' = q_{start}$.
+\item $F = \{q_{accept}\}$.
+\item $\delta'$ is defined as follows. $P$ contains following 3 transitions for every transition in $D$ from a state $q_i$ to $q_j$ by reading 0:
+\begin{enumerate}
+\item $0,\varepsilon \rightarrow \varepsilon$ (in order 0)
+\item $1,\varepsilon \rightarrow 0$ (out of order 1)
+\item $1,1 \rightarrow \varepsilon$ (balance a previous out of order 0)
+\end{enumerate}
+Similarly, $P$ contains following 3 transitions for every transition in $D$ from a state $q_i$ to $q_j$ by reading 1:
+\begin{enumerate}
+\item $1,\varepsilon \rightarrow \varepsilon$ (in order 1)
+\item $0,\varepsilon \rightarrow 1$ (out of order 0)
+\item $0,0 \rightarrow \varepsilon$ (balance a previous out of order 1)
+\end{enumerate}
+\end{enumerate}
 \end{proof}
 
 \begin{problem}[Part]{b}
